@@ -1,0 +1,25 @@
+# Configuration locale et secrets
+.env
+
+# Données réelles du commerce : jamais sur GitHub
+storage/database/*
+!storage/database/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# PHP portable placé à côté du projet (voir demarrer.bat)
+/php/
+
+# Dépendances et outils
+/vendor/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Contenu éditorial et supports de démo : publiés sur lm-code.be, pas dans le dépôt
+/ARTICLE.md
+/docs/scenario-demo.md
+/docs/*.mp4

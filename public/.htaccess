@@ -1,0 +1,10 @@
+# Apache / WampServer : toutes les URL sont envoyées vers index.php,
+# sauf les fichiers qui existent vraiment (CSS, JS, images).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Pas de liste des fichiers d'un dossier.
+Options -Indexes

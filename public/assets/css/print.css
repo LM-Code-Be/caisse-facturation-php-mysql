@@ -1,0 +1,101 @@
+/*
+ * Caisse LM : documents imprimables (ticket 80 mm, facture A4, clôture de caisse)
+ * Auteur : LM-Code (https://lm-code.be)
+ */
+
+* { box-sizing: border-box; }
+:root { --brand: #4f46e5; --ink: #111827; --soft: #f4f5fa; --line: #e3e6ee; }
+body { margin: 0; font: 14px/1.45 "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: #e9ecf3; }
+.num { text-align: right; white-space: nowrap; }
+.muted { color: #6b7280; }
+.small { font-size: 12px; }
+
+.print-toolbar { display: flex; justify-content: center; gap: 10px; padding: 16px; }
+.print-toolbar a, .print-toolbar button {
+    font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--brand); color: #fff; border: 0; }
+.btn-ghost { background: #fff; color: var(--ink); border: 1px solid #cfd4e0; }
+
+/* ---------- Ticket 80 mm ---------- */
+.ticket {
+    width: 80mm; margin: 0 auto 30px; padding: 6mm 5mm; background: #fff;
+    font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.ticket-logo { max-width: 45mm; max-height: 22mm; object-fit: contain; filter: grayscale(1); margin-bottom: 4px; }
+.ticket-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; padding-bottom: 8px; border-bottom: 1px dashed #000; }
+.ticket-head strong { font-size: 15px; }
+.ticket-meta { display: flex; justify-content: space-between; margin: 8px 0 2px; }
+.ticket-customer { margin: 0 0 6px; }
+.ticket-void { text-align: center; font-weight: 700; border: 1px solid #000; padding: 2px; }
+.ticket-lines { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.ticket-lines td { padding: 1px 0; }
+.ticket-sub td { padding-bottom: 5px; color: #333; }
+.ticket-total, .ticket-row { display: flex; justify-content: space-between; margin: 3px 0; }
+.ticket-total { border-top: 1px dashed #000; padding-top: 7px; font-size: 15px; font-weight: 800; }
+.ticket-vat { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
+.ticket-vat th, .ticket-vat td { text-align: right; padding: 1px 0; }
+.ticket-vat th:first-child, .ticket-vat td:first-child { text-align: left; }
+.ticket-foot { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #000; text-align: center; }
+.ticket-credit { font-size: 9px; color: #555; margin-top: 4px; }
+
+/* ---------- Facture A4 ---------- */
+.invoice {
+    width: 210mm; min-height: 297mm; margin: 0 auto 30px; padding: 16mm 16mm 12mm; background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12); display: flex; flex-direction: column;
+}
+.invoice p { margin: 1px 0; }
+.invoice-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 16px; border-bottom: 3px solid var(--brand); }
+.invoice-brand { display: flex; gap: 14px; align-items: flex-start; }
+.invoice-logo { max-width: 46mm; max-height: 24mm; object-fit: contain; }
+.invoice-company { font-size: 21px; margin: 0 0 6px; color: var(--brand); }
+.invoice-title { text-align: right; }
+.invoice-title h2 { margin: 0 0 4px; font-size: 28px; letter-spacing: .14em; color: var(--ink); }
+.invoice-number { font-size: 16px; font-weight: 800; }
+.invoice-parties { display: flex; justify-content: flex-end; margin: 22px 0; }
+.invoice-customer { width: 50%; padding: 14px 16px; background: var(--soft); border-radius: 10px; border-left: 4px solid var(--brand); }
+.invoice-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #6b7280; margin-bottom: 4px; font-weight: 700; }
+.invoice-lines, .invoice-vat, .invoice-totals { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.invoice-lines { width: 100%; }
+.invoice-lines th { background: #18202f; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; text-align: left; padding: 9px 10px; }
+.invoice-lines th:first-child { border-radius: 8px 0 0 0; }
+.invoice-lines th:last-child { border-radius: 0 8px 0 0; }
+.invoice-lines th.num { text-align: right; }
+.invoice-lines td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.invoice-lines tr:nth-child(even) td { background: #fafbfd; }
+.invoice-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-top: 22px; }
+.invoice-vat th, .invoice-vat td { padding: 5px 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.invoice-vat th { text-align: left; color: #6b7280; font-weight: 600; }
+.invoice-totals { min-width: 270px; }
+.invoice-totals td { padding: 5px 10px; }
+.invoice-totals .discount td { color: #15803d; }
+.invoice-totals .grand td { font-size: 18px; font-weight: 800; background: var(--brand); color: #fff; }
+.invoice-totals .grand td:first-child { border-radius: 8px 0 0 8px; }
+.invoice-totals .grand td:last-child { border-radius: 0 8px 8px 0; }
+.invoice-paid { display: inline-block; margin-top: 10px; padding: 4px 10px; border: 2px solid #15803d; color: #15803d; border-radius: 6px; font-weight: 800; letter-spacing: .08em; transform: rotate(-3deg); }
+.invoice-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: #4b5563; display: flex; justify-content: space-between; gap: 20px; }
+.invoice-foot p { margin: 0 0 2px; }
+
+/* ---------- Clôture de caisse ---------- */
+.report { width: 210mm; margin: 0 auto 30px; padding: 16mm; background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+.report h1 { color: var(--brand); margin: 0 0 4px; font-size: 22px; }
+.report table { width: 100%; border-collapse: collapse; }
+.report th, .report td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.report th.num, .report td.num { text-align: right; }
+.report-kpis { display: flex; gap: 12px; margin: 14px 0 20px; }
+.report-kpi { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.report-kpi.accent { border-color: var(--brand); background: #eef2ff; }
+.report-kpi span { font-size: 12px; color: #4b5563; }
+.report-kpi strong { font-size: 18px; }
+.report-sign { display: flex; gap: 40px; margin-top: 40px; }
+.report-sign div { flex: 1; border-top: 1px solid #9ca3af; padding-top: 6px; font-size: 12px; color: #4b5563; }
+
+@media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .ticket, .invoice, .report { box-shadow: none; margin: 0; }
+    .invoice-lines th, .invoice-totals .grand td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { margin: 0; }
+}

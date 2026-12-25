@@ -1,0 +1,32 @@
+{
+    "name": "lm-code/caisse-facturation",
+    "description": "Caisse LM : logiciel de caisse et de facturation pour commerces de détail et salons, en PHP 8 (clean architecture, SQLite ou MySQL, Bootstrap 5).",
+    "type": "project",
+    "license": "MIT",
+    "homepage": "https://lm-code.be",
+    "keywords": ["caisse", "pos", "point de vente", "facturation", "tva", "php"],
+    "authors": [
+        {
+            "name": "LM-Code",
+            "homepage": "https://lm-code.be",
+            "role": "Auteur"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-mbstring": "*"
+    },
+    "suggest": {
+        "ext-pdo_sqlite": "Base de données SQLite (configuration par défaut)",
+        "ext-pdo_mysql": "Base de données MySQL ou MariaDB",
+        "ext-curl": "Exécution des tests de sécurité HTTP"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "src/" }
+    },
+    "scripts": {
+        "test": "php tests/run.php",
+        "serve": "php -S localhost:8000 -t public"
+    }
+}

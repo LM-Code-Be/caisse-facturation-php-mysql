@@ -1,0 +1,18 @@
+# Caisse LM : projet copié tel quel dans le dossier www d'Apache (WampServer, XAMPP...).
+#
+# Toutes les adresses sont redirigées vers le dossier public/, seul dossier
+# destiné au navigateur. Le code, la base de données et le fichier .env
+# restent ainsi inaccessibles depuis Internet.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Sans mod_rewrite, l'accès est refusé plutôt que d'exposer les fichiers.
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>
+
+Options -Indexes
